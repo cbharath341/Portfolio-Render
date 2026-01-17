@@ -3,67 +3,108 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, FileText, BarChart3, Image as ImageIcon } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
-// Mock Data
+import dataCenterImg from "@assets/stock_images/modern_data_center_s_82943928.jpg";
+import conferenceImg from "@assets/stock_images/professional_confere_c9ceca32.jpg";
+import ebookImg from "@assets/stock_images/minimalist_ebook_cov_7a9e1e66.jpg";
+import laptopImg from "@assets/stock_images/coding_on_laptop_scr_15cd5dbb.jpg";
+
+// Real Data
 const projects = [
   {
     id: 1,
-    title: "Enterprise SaaS Launch",
-    category: "Campaigns",
-    description: "End-to-end GTM strategy for a new B2B analytics platform, resulting in 500+ demos booked in month one.",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800",
-    tags: ["GTM Strategy", "Email Marketing", "Webinar"],
-    link: "#"
+    title: "Shift Left: Data Products Webinar",
+    category: "Webinars",
+    description: "Moderated a high-impact session with Bill Inmon ('Father of the Data Warehouse') and Forrester on the shift to data products.",
+    image: conferenceImg,
+    tags: ["Thought Leadership", "Data Strategy", "Moderation"],
+    link: "https://www.confluent.io/resources/online-talk/shift-left-data-products/"
   },
   {
     id: 2,
-    title: "The Future of Fintech",
-    category: "Blogs",
-    description: "Long-form thought leadership piece exploring AI in financial services. Featured in industry newsletters.",
-    image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=800",
-    tags: ["Content Writing", "SEO", "Thought Leadership"],
-    link: "#"
+    title: "Unlock Your Data's Potential",
+    category: "Ebooks",
+    description: "Authored and built out a comprehensive ebook on streaming data pipelines, serving as a key lead generation asset.",
+    image: ebookImg,
+    tags: ["Lead Gen", "Content Strategy", "Technical Writing"],
+    link: "https://www.confluent.io/resources/ebook/unlock-your-datas-full-potential-with-streaming-data-pipelines/"
   },
   {
     id: 3,
-    title: "Product Demo Video Script",
-    category: "Assets",
-    description: "Scriptwriting and storyboard direction for a 2-minute explainer video that increased conversion by 15%.",
-    image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=800",
-    tags: ["Video Production", "Copywriting"],
-    link: "#"
+    title: "Data Streaming in Action",
+    category: "Webinars",
+    description: "Co-hosted a customer success webinar with Albertsons and Forrester, showcasing real-world enterprise value.",
+    image: conferenceImg,
+    tags: ["Customer Stories", "Enterprise", "Retail"],
+    link: "https://www.confluent.io/resources/online-talk/data-streaming-in-action/"
   },
   {
     id: 4,
-    title: "Q4 Growth Campaign",
-    category: "Campaigns",
-    description: "Integrated multi-channel campaign focusing on customer retention and upsell opportunities.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800",
-    tags: ["Retention", "Social Media", "Analytics"],
-    link: "#"
+    title: "The Reality of Data Pipelines",
+    category: "Blogs",
+    description: "Ghostwrote a strategic piece for product leadership on the challenges of traditional data pipelines.",
+    image: laptopImg,
+    tags: ["Ghostwriting", "Product Messaging", "Opinion"],
+    link: "https://thenewstack.io/the-unfortunate-reality-about-data-pipelines/"
   },
   {
     id: 5,
-    title: "Sales Enablement Deck",
-    category: "Assets",
-    description: "Comprehensive pitch deck and battle cards for the enterprise sales team.",
-    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800",
-    tags: ["Sales Enablement", "Design", "B2B"],
-    link: "#"
+    title: "Hosted Kafka vs. Fully Managed",
+    category: "Technical Assets",
+    description: "Technical blog co-authored to competitively position Confluent against self-hosted solutions. Drove significant pipeline.",
+    image: dataCenterImg,
+    tags: ["Competitive Intel", "Technical Marketing", "Cloud"],
+    link: "https://www.confluent.io/blog/hosted-apache-kafka-vs-fully-managed/"
   },
   {
     id: 6,
-    title: "UX Case Study: Onboarding",
-    category: "Webpages",
-    description: "Redesigned the user onboarding flow to reduce churn by 20% within the first 7 days.",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800",
-    tags: ["UX Copy", "Web Design", "CRO"],
-    link: "#"
+    title: "Data Integration & AI Strategy",
+    category: "Blogs",
+    description: "Authored piece for IBM on the critical role of data integration in successful AI implementations.",
+    image: laptopImg,
+    tags: ["AI/ML", "Strategy", "IBM"],
+    link: "https://www.ibm.com/blog/data-integration-the-vital-baking-ingredient-in-your-ai-strategy/"
+  },
+  {
+    id: 7,
+    title: "Apache Iceberg Lightboard",
+    category: "Technical Assets",
+    description: "Collaborated with DevRel to produce an educational lightboard video simplifying complex Apache Iceberg concepts.",
+    image: dataCenterImg,
+    tags: ["Video Content", "DevRel", "Education"],
+    link: "https://www.youtube.com/watch?v=TsmhRZElPvM&ab_channel=ConfluentDeveloper"
+  },
+  {
+    id: 8,
+    title: "Flink SQL CDC Demo",
+    category: "Technical Assets",
+    description: "Technical demo webinar showcasing how to ingest and transform Change Data Capture data using Flink SQL.",
+    image: dataCenterImg,
+    tags: ["Demo", "Flink SQL", "Technical Deep Dive"],
+    link: "https://www.confluent.io/resources/online-talk/flinksql-cdc/"
+  },
+  {
+    id: 9,
+    title: "Real-Time Fraud Detection",
+    category: "Technical Assets",
+    description: "Demo webinar on building modern data flows from Oracle to cloud databases for fraud detection.",
+    image: dataCenterImg,
+    tags: ["Solution Marketing", "Fraud Detection", "Oracle"],
+    link: "https://www.confluent.io/resources/online-talk/how-to-build-modern-data-flows-for-real-time-fraud-detection-using-confluent/"
+  },
+  {
+    id: 10,
+    title: "Walmart Inventory Real-Time Reality",
+    category: "Technical Assets",
+    description: "Deep dive technical customer webinar on how Walmart achieved real-time inventory and replenishment.",
+    image: conferenceImg,
+    tags: ["Case Study", "Retail", "Scale"],
+    link: "https://www.confluent.io/resources/online-talk/how-walmart-made-real-time-inventory-and-replenishment-a-reality"
   }
 ];
 
-const categories = ["All", "Campaigns", "Blogs", "Assets", "Webpages"];
+const categories = ["All", "Webinars", "Blogs", "Technical Assets", "Ebooks"];
 
 export default function PortfolioGrid() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -79,7 +120,7 @@ export default function PortfolioGrid() {
           <div className="space-y-4">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary">Selected Work</h2>
             <p className="text-muted-foreground max-w-md">
-              A curated collection of my most impactful projects across product marketing, content strategy, and brand development.
+              A curated collection of strategic campaigns, technical assets, and thought leadership that drove over <span className="font-semibold text-primary">$10M in pipeline</span>.
             </p>
           </div>
           
@@ -112,40 +153,42 @@ export default function PortfolioGrid() {
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.3 }}
               >
-                <Card className="group h-full overflow-hidden border-none shadow-sm hover:shadow-xl transition-all duration-300 bg-card">
-                  <div className="relative h-48 overflow-hidden">
-                    <img 
-                      src={project.image} 
-                      alt={project.title} 
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <ExternalLink className="text-white w-8 h-8 drop-shadow-md" />
+                <a href={project.link} target="_blank" rel="noopener noreferrer" className="block h-full">
+                  <Card className="group h-full overflow-hidden border-none shadow-sm hover:shadow-xl transition-all duration-300 bg-card">
+                    <div className="relative h-48 overflow-hidden">
+                      <img 
+                        src={project.image} 
+                        alt={project.title} 
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <ExternalLink className="text-white w-8 h-8 drop-shadow-md" />
+                      </div>
                     </div>
-                  </div>
-                  <CardHeader className="pb-3">
-                    <div className="flex justify-between items-start mb-2">
-                      <Badge variant="secondary" className="font-normal text-xs uppercase tracking-wider bg-secondary text-primary hover:bg-secondary/80">
-                        {project.category}
-                      </Badge>
-                    </div>
-                    <CardTitle className="font-serif text-xl leading-tight group-hover:text-primary/80 transition-colors">
-                      {project.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="pb-6">
-                    <CardDescription className="text-base font-light text-muted-foreground line-clamp-3">
-                      {project.description}
-                    </CardDescription>
-                  </CardContent>
-                  <CardFooter className="pt-0 flex flex-wrap gap-2">
-                    {project.tags.map(tag => (
-                      <span key={tag} className="text-xs text-muted-foreground bg-secondary/50 px-2 py-1 rounded-md">
-                        #{tag}
-                      </span>
-                    ))}
-                  </CardFooter>
-                </Card>
+                    <CardHeader className="pb-3">
+                      <div className="flex justify-between items-start mb-2">
+                        <Badge variant="secondary" className="font-normal text-xs uppercase tracking-wider bg-secondary text-primary hover:bg-secondary/80">
+                          {project.category}
+                        </Badge>
+                      </div>
+                      <CardTitle className="font-serif text-xl leading-tight group-hover:text-primary/80 transition-colors">
+                        {project.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="pb-6">
+                      <CardDescription className="text-base font-light text-muted-foreground line-clamp-3">
+                        {project.description}
+                      </CardDescription>
+                    </CardContent>
+                    <CardFooter className="pt-0 flex flex-wrap gap-2">
+                      {project.tags.map(tag => (
+                        <span key={tag} className="text-xs text-muted-foreground bg-secondary/50 px-2 py-1 rounded-md">
+                          #{tag}
+                        </span>
+                      ))}
+                    </CardFooter>
+                  </Card>
+                </a>
               </motion.div>
             ))}
           </AnimatePresence>
