@@ -1,29 +1,56 @@
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Briefcase, Calendar, GraduationCap } from "lucide-react";
+import { Briefcase, Calendar, GraduationCap, Building2 } from "lucide-react";
 
 const experiences = [
   {
-    role: "Senior Product Marketing Manager",
-    company: "TechFlow Inc.",
-    period: "2022 - Present",
-    description: "Leading GTM strategy for the enterprise suite. Managed a team of 3 marketers. Increased ARR by 25% YoY through targeted campaigns.",
-    skills: ["Team Leadership", "GTM Strategy", "Enterprise B2B"]
+    role: "Head of Product and Solutions Marketing",
+    company: "Firebolt",
+    period: "Oct 2025 - Present",
+    description: "Building a unified messaging architecture across developer and enterprise audiences. Delivering sales enablement for core plays and 12+ strategic deals. Establishing win/loss and competitive intel motions to inform roadmap.",
+    skills: ["Unified Messaging", "Sales Enablement", "Win/Loss Analysis"]
+  },
+  {
+    role: "Director of Product Marketing",
+    company: "Confluent",
+    period: "Jan 2021 - Oct 2025",
+    description: "Generated $120M in pipeline through PLG and enterprise GTM motions. Launched RAG and agentic AI use cases resulting in 130+ opportunities in one quarter. Drove 32k+ web visitors and #1 SEO ranking for priority keywords.",
+    skills: ["GTM Strategy", "Pipeline Generation", "AI & RAG", "SEO"]
+  },
+  {
+    role: "Chief Marketing Officer (Part Time)",
+    company: "DataQG",
+    period: "Oct 2021 - Oct 2025",
+    description: "Built GTM foundation for data integration platform. Grew virtual community 10x in 6 months through practitioner content and community roundtables.",
+    skills: ["Community Growth", "GTM Foundation", "Partner Marketing"]
+  },
+  {
+    role: "Senior WW Portfolio Marketing Manager",
+    company: "IBM",
+    period: "July 2018 - Jan 2021",
+    description: "Grew revenue 20% QoQ for Data and AI portfolio. Generated $32M in validated lead revenue through thought leadership. Increased analyst and customer engagement 300% YoY.",
+    skills: ["Portfolio Marketing", "Lead Revenue", "Analyst Relations"]
   },
   {
     role: "Product Marketing Manager",
-    company: "DataSphere Solutions",
-    period: "2020 - 2022",
-    description: "Owned product messaging and positioning for the core data platform. Launched 4 major features and conducted 50+ customer interviews.",
-    skills: ["Customer Research", "Messaging", "Sales Enablement"]
+    company: "MKS Instruments",
+    period: "2013 - April 2018",
+    description: "Launched company's first modular analytics platform. Drove $300K bookings in year one and supported BU growth from $42M to $51M.",
+    skills: ["Product Launch", "Analytics Platform", "Customer Discovery"]
+  }
+];
+
+const education = [
+  {
+    degree: "Master of Business Administration",
+    school: "The University of Texas at Austin, McCombs School of Business",
+    location: "Austin, TX"
   },
   {
-    role: "Content Marketing Specialist",
-    company: "Creative Digital Agency",
-    period: "2018 - 2020",
-    description: "Produced high-converting content assets including whitepapers, case studies, and blog posts. Managed editorial calendar.",
-    skills: ["Content Strategy", "SEO", "Copywriting"]
+    degree: "Master of Science in Electrical Engineering",
+    school: "Louisiana State University",
+    location: "Baton Rouge, LA"
   }
 ];
 
@@ -36,7 +63,7 @@ export default function Experience() {
           <div className="w-20 h-1 bg-accent mx-auto rounded-full" />
         </div>
 
-        <div className="relative space-y-12">
+        <div className="relative space-y-12 mb-20">
           {/* Vertical Line */}
           <div className="absolute left-4 top-4 bottom-4 w-0.5 bg-border md:left-1/2 md:-translate-x-1/2" />
 
@@ -96,6 +123,32 @@ export default function Experience() {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Education Section */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-8 border-t border-border">
+            {education.map((edu, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 + (index * 0.1) }}
+              >
+                <Card className="h-full border-none shadow-sm bg-secondary/20">
+                  <CardContent className="p-6 flex gap-4 items-start">
+                    <div className="p-3 bg-white rounded-full shadow-sm">
+                      <GraduationCap className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-lg text-primary">{edu.degree}</h4>
+                      <p className="text-muted-foreground text-sm">{edu.school}</p>
+                      <p className="text-muted-foreground/60 text-xs mt-1">{edu.location}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
         </div>
       </div>
     </section>

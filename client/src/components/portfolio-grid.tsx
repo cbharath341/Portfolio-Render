@@ -5,10 +5,16 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink } from "lucide-react";
 
-import dataCenterImg from "@assets/stock_images/modern_data_center_s_82943928.jpg";
-import conferenceImg from "@assets/stock_images/professional_confere_c9ceca32.jpg";
-import ebookImg from "@assets/stock_images/minimalist_ebook_cov_7a9e1e66.jpg";
-import laptopImg from "@assets/stock_images/coding_on_laptop_scr_15cd5dbb.jpg";
+import webinarShiftLeftImg from "@assets/stock_images/webinar_presentation_7dbdf25d.jpg";
+import ebookImg from "@assets/stock_images/technical_diagram_fl_b768ca87.jpg";
+import webinarAlbertsonsImg from "@assets/stock_images/professional_confere_c9ceca32.jpg";
+import blogPipelinesImg from "@assets/stock_images/data_analytics_dashb_0f79846e.jpg";
+import technicalBlogKafkaImg from "@assets/stock_images/modern_data_center_s_82943928.jpg";
+import blogAIImg from "@assets/stock_images/futuristic_ai_brain__bbc16087.jpg";
+import lightboardImg from "@assets/stock_images/video_production_set_49b03c36.jpg";
+import flinkDemoImg from "@assets/stock_images/person_typing_on_key_4f096e14.jpg";
+import fraudDetectionImg from "@assets/stock_images/abstract_network_con_4c50ac63.jpg";
+import walmartImg from "@assets/stock_images/walmart_store_aisle__9216921e.jpg";
 
 // Real Data
 const projects = [
@@ -17,7 +23,7 @@ const projects = [
     title: "Shift Left: Data Products Webinar",
     category: "Webinars",
     description: "Moderated a high-impact session with Bill Inmon ('Father of the Data Warehouse') and Forrester on the shift to data products.",
-    image: conferenceImg,
+    image: webinarShiftLeftImg,
     tags: ["Thought Leadership", "Data Strategy", "Moderation"],
     link: "https://www.confluent.io/resources/online-talk/shift-left-data-products/"
   },
@@ -35,7 +41,7 @@ const projects = [
     title: "Data Streaming in Action",
     category: "Webinars",
     description: "Co-hosted a customer success webinar with Albertsons and Forrester, showcasing real-world enterprise value.",
-    image: conferenceImg,
+    image: webinarAlbertsonsImg,
     tags: ["Customer Stories", "Enterprise", "Retail"],
     link: "https://www.confluent.io/resources/online-talk/data-streaming-in-action/"
   },
@@ -44,7 +50,7 @@ const projects = [
     title: "The Reality of Data Pipelines",
     category: "Blogs",
     description: "Ghostwrote a strategic piece for product leadership on the challenges of traditional data pipelines.",
-    image: laptopImg,
+    image: blogPipelinesImg,
     tags: ["Ghostwriting", "Product Messaging", "Opinion"],
     link: "https://thenewstack.io/the-unfortunate-reality-about-data-pipelines/"
   },
@@ -53,7 +59,7 @@ const projects = [
     title: "Hosted Kafka vs. Fully Managed",
     category: "Technical Assets",
     description: "Technical blog co-authored to competitively position Confluent against self-hosted solutions. Drove significant pipeline.",
-    image: dataCenterImg,
+    image: technicalBlogKafkaImg,
     tags: ["Competitive Intel", "Technical Marketing", "Cloud"],
     link: "https://www.confluent.io/blog/hosted-apache-kafka-vs-fully-managed/"
   },
@@ -62,7 +68,7 @@ const projects = [
     title: "Data Integration & AI Strategy",
     category: "Blogs",
     description: "Authored piece for IBM on the critical role of data integration in successful AI implementations.",
-    image: laptopImg,
+    image: blogAIImg,
     tags: ["AI/ML", "Strategy", "IBM"],
     link: "https://www.ibm.com/blog/data-integration-the-vital-baking-ingredient-in-your-ai-strategy/"
   },
@@ -71,7 +77,7 @@ const projects = [
     title: "Apache Iceberg Lightboard",
     category: "Technical Assets",
     description: "Collaborated with DevRel to produce an educational lightboard video simplifying complex Apache Iceberg concepts.",
-    image: dataCenterImg,
+    image: lightboardImg,
     tags: ["Video Content", "DevRel", "Education"],
     link: "https://www.youtube.com/watch?v=TsmhRZElPvM&ab_channel=ConfluentDeveloper"
   },
@@ -80,7 +86,7 @@ const projects = [
     title: "Flink SQL CDC Demo",
     category: "Technical Assets",
     description: "Technical demo webinar showcasing how to ingest and transform Change Data Capture data using Flink SQL.",
-    image: dataCenterImg,
+    image: flinkDemoImg,
     tags: ["Demo", "Flink SQL", "Technical Deep Dive"],
     link: "https://www.confluent.io/resources/online-talk/flinksql-cdc/"
   },
@@ -89,7 +95,7 @@ const projects = [
     title: "Real-Time Fraud Detection",
     category: "Technical Assets",
     description: "Demo webinar on building modern data flows from Oracle to cloud databases for fraud detection.",
-    image: dataCenterImg,
+    image: fraudDetectionImg,
     tags: ["Solution Marketing", "Fraud Detection", "Oracle"],
     link: "https://www.confluent.io/resources/online-talk/how-to-build-modern-data-flows-for-real-time-fraud-detection-using-confluent/"
   },
@@ -98,7 +104,7 @@ const projects = [
     title: "Walmart Inventory Real-Time Reality",
     category: "Technical Assets",
     description: "Deep dive technical customer webinar on how Walmart achieved real-time inventory and replenishment.",
-    image: conferenceImg,
+    image: walmartImg,
     tags: ["Case Study", "Retail", "Scale"],
     link: "https://www.confluent.io/resources/online-talk/how-walmart-made-real-time-inventory-and-replenishment-a-reality"
   }
@@ -120,7 +126,7 @@ export default function PortfolioGrid() {
           <div className="space-y-4">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-primary">Selected Work</h2>
             <p className="text-muted-foreground max-w-md">
-              A curated collection of strategic campaigns, technical assets, and thought leadership that drove over <span className="font-semibold text-primary">$10M in pipeline</span>.
+              A curated collection of strategic campaigns, technical assets, and thought leadership that drove over <span className="font-semibold text-primary">$120M in pipeline</span>.
             </p>
           </div>
           

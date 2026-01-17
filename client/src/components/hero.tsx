@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import heroImage from "@assets/generated_images/abstract_minimal_architectural_shapes.png";
 
 export default function Hero() {
@@ -16,25 +16,29 @@ export default function Hero() {
           className="space-y-8 z-10"
         >
           <div className="inline-block px-3 py-1 text-sm font-medium tracking-wide uppercase border border-primary/20 rounded-full text-primary/80 bg-secondary/50 backdrop-blur-sm">
-            Product Marketing Portfolio
+            Product Marketing Leader
           </div>
           
           <h1 className="text-5xl md:text-7xl font-serif font-bold leading-[1.1] text-primary">
-            Crafting narratives that <span className="italic text-muted-foreground/80">convert.</span>
+            Driving <span className="text-accent-foreground">$120M+</span> in pipeline through strategic storytelling.
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground font-light max-w-lg leading-relaxed">
-            I build go-to-market strategies, compelling content, and product stories that drive adoption and growth.
+            I build go-to-market strategies and technical narratives that bridge the gap between complex platforms and revenue growth.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <Button size="lg" className="h-14 px-8 text-lg font-medium rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5">
-              View Work
-              <ArrowRight className="ml-2 h-5 w-5" />
+            <Button size="lg" asChild className="h-14 px-8 text-lg font-medium rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 cursor-pointer">
+              <a href="/Bharath_Resume.pdf" download>
+                Download Resume
+                <Download className="ml-2 h-5 w-5" />
+              </a>
             </Button>
-            <Button variant="outline" size="lg" className="h-14 px-8 text-lg font-medium rounded-full border-2 border-primary/10 hover:bg-secondary/50 hover:border-primary/20 transition-all">
-              Download Resume
-              <Download className="ml-2 h-5 w-5" />
+            <Button variant="outline" size="lg" asChild className="h-14 px-8 text-lg font-medium rounded-full border-2 border-primary/10 hover:bg-secondary/50 hover:border-primary/20 transition-all cursor-pointer">
+              <a href="mailto:bharathchari@gmail.com">
+                Get in Touch
+                <Mail className="ml-2 h-5 w-5" />
+              </a>
             </Button>
           </div>
         </motion.div>
@@ -57,14 +61,23 @@ export default function Hero() {
             <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent mix-blend-multiply pointer-events-none" />
           </div>
           
-          {/* Floating decorative elements */}
+          {/* Floating decorative elements - Resume Highlights */}
           <motion.div 
-            animate={{ y: [0, -20, 0] }}
-            transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
+            animate={{ y: [0, -15, 0] }}
+            transition={{ repeat: Infinity, duration: 7, ease: "easeInOut" }}
             className="absolute -bottom-8 -left-8 bg-card p-6 rounded-xl shadow-xl border border-border/50 max-w-xs z-20"
           >
-            <p className="font-serif text-2xl font-bold text-primary mb-1">10k+</p>
-            <p className="text-sm text-muted-foreground">Leads generated across 3 major product launches in 2024.</p>
+            <p className="font-serif text-2xl font-bold text-primary mb-1">130+</p>
+            <p className="text-sm text-muted-foreground">Sales opportunities generated in one quarter from new use cases.</p>
+          </motion.div>
+
+          <motion.div 
+            animate={{ y: [0, 15, 0] }}
+            transition={{ repeat: Infinity, duration: 8, ease: "easeInOut", delay: 1 }}
+            className="absolute top-12 -right-4 bg-card p-5 rounded-xl shadow-xl border border-border/50 max-w-[240px] z-20"
+          >
+            <p className="font-serif text-xl font-bold text-primary mb-1">32k+</p>
+            <p className="text-sm text-muted-foreground">Web visitors driven via multi-channel campaigns.</p>
           </motion.div>
         </motion.div>
       </div>
