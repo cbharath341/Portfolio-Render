@@ -24,7 +24,7 @@ export default function Home() {
         <div className="container max-w-4xl mx-auto text-center space-y-8">
           <h2 className="text-4xl md:text-5xl font-serif font-bold">Let's build something great.</h2>
           <p className="text-primary-foreground/70 max-w-xl mx-auto text-lg font-light">
-            I'm open to new Product Marketing leadership opportunities. If you're looking for a high impact leader who bridges the gap between technical products and the market, let's chat.
+            I'm open to new Product Marketing leadership opportunities in the Data and AI space. If you're looking for a high impact leader who bridges the gap between technical products and the market through high impact GTM and messaging, let's chat.
           </p>
           
           <div className="flex justify-center gap-6 pt-8">
