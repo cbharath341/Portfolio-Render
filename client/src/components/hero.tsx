@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Mail } from "lucide-react";
-import heroImage from "@assets/generated_images/abstract_minimal_architectural_shapes.png";
+import heroImage from "@assets/bharath_1768751172868.jpeg";
 
 export default function Hero() {
   return (
@@ -50,15 +50,15 @@ export default function Hero() {
           transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
           className="relative h-[600px] w-full hidden lg:block"
         >
-          {/* Abstract Image container with masking */}
-          <div className="absolute inset-0 rounded-[2rem] overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition-transform duration-700 ease-out">
+          {/* Profile Image */}
+          <div className="absolute inset-0 rounded-[2rem] overflow-hidden shadow-2xl transition-transform duration-700 ease-out hover:scale-[1.02]">
             <img 
               src={heroImage} 
-              alt="Abstract Architectural Form" 
-              className="w-full h-full object-cover"
+              alt="Bharath Chari - Product Marketing Leader" 
+              className="w-full h-full object-cover object-top"
             />
-            {/* Overlay gradient */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent mix-blend-multiply pointer-events-none" />
+            {/* Subtle overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent pointer-events-none" />
           </div>
           
           {/* Floating decorative elements - Resume Highlights */}
