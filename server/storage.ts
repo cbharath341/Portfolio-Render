@@ -1,8 +1,5 @@
 import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { createClient } from "@supabase/supabase-js";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
@@ -10,29 +7,48 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+class SupabaseStorage implements IStorage {
+  private supabase;
 
   constructor() {
-    this.users = new Map();
+    const url = process.env.VITE_SUPABASE_URL;
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
+
+    if (!url || !key) {
+      throw new Error("Missing Supabase credentials");
+    }
+
+    this.supabase = createClient(url, key);
   }
 
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const { data } = await this.supabase
+      .from("users")
+      .select()
+      .eq("id", id)
+      .maybeSingle();
+    return data as User | undefined;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const { data } = await this.supabase
+      .from("users")
+      .select()
+      .eq("username", username)
+      .maybeSingle();
+    return data as User | undefined;
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    const { data, error } = await this.supabase
+      .from("users")
+      .insert([insertUser])
+      .select()
+      .single();
+
+    if (error) throw error;
+    return data as User;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new SupabaseStorage();
