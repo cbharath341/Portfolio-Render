@@ -1,0 +1,17 @@
+# Option A: App + local Supabase (run Supabase first with: supabase start)
+# Then copy API URL and service_role key from "supabase status" into .env
+services:
+  app:
+    build: .
+    # Use 5001 on host to avoid macOS Control Center (AirPlay) using 5000
+    ports:
+      - "5001:5000"
+    environment:
+      NODE_ENV: production
+      PORT: "5000"
+      # Point at Supabase running on host (supabase start). Browser and server both use this.
+      VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:-http://host.docker.internal:54321}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+    extra_hosts:
+      # So the container can reach Supabase on the host (Linux: add "host.docker.internal:host-gateway" if needed)
+      - "host.docker.internal:host-gateway"
