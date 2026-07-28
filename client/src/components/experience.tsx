@@ -6,37 +6,37 @@ import { Briefcase, Calendar, GraduationCap, Building2 } from "lucide-react";
 const experiences = [
   {
     role: "Head of Product and Solutions Marketing",
-    company: "Firebolt",
-    period: "Oct 2025 - Present",
-    description: "Building a unified messaging architecture across developer and enterprise audiences. Delivering sales enablement for core plays and 12+ strategic deals. Establishing win/loss and competitive intel motions to inform roadmap.",
-    skills: ["Unified Messaging", "Sales Enablement", "Win/Loss Analysis"]
+    company: "Collate",
+    period: "March 2026 - Present",
+    description: "Built the company and product narrative around the open context layer for AI, validated by 10+ enterprise customers and 10+ analysts across Forrester, IDC, and Gartner. Led the launch of Collate 2.0, an AI-first release spanning governed metadata, semantic context, AI agents, and MCP. Shape competitive positioning against Unity Catalog and integrated catalog platforms.",
+    skills: ["Category Narrative", "AI Agents & MCP", "Data Governance", "Competitive Positioning"]
   },
   {
-    role: "Director of Product Marketing",
+    role: "Director of Product/Solutions Marketing",
     company: "Confluent",
     period: "Jan 2021 - Oct 2025",
-    description: "Generated $120M in pipeline through PLG and enterprise GTM motions. Launched RAG and agentic AI use cases resulting in 130+ opportunities in one quarter. Drove 32k+ web visitors and #1 SEO ranking for priority keywords.",
-    skills: ["GTM Strategy", "Pipeline Generation", "AI & RAG", "SEO"]
+    description: "Architected the PLG-to-enterprise conversion funnel that generated $120M in marketing-sourced pipeline. Launched workload-led GTM plays for RAG and agentic AI, driving 130+ opportunities in the first quarter. Built the \"Data Streaming Platform\" category with Forrester and led competitive plays against AWS MSK and cloud data warehouses.",
+    skills: ["GTM Strategy", "Pipeline Generation", "AI & RAG", "Competitive Intel"]
   },
   {
-    role: "Chief Marketing Officer (Part Time)",
-    company: "DataQG",
-    period: "Oct 2021 - Oct 2025",
-    description: "Built GTM foundation for data integration platform. Grew virtual community 10x in 6 months through practitioner content and community roundtables.",
-    skills: ["Community Growth", "GTM Foundation", "Partner Marketing"]
-  },
-  {
-    role: "Senior WW Portfolio Marketing Manager",
+    role: "Senior WW Portfolio Marketing Manager, Data and AI",
     company: "IBM",
-    period: "July 2018 - Jan 2021",
-    description: "Grew revenue 20% QoQ for Data and AI portfolio. Generated $32M in validated lead revenue through thought leadership. Increased analyst and customer engagement 300% YoY.",
+    period: "Jul 2018 - Jan 2021",
+    description: "Defined portfolio-level GTM strategy and competitive positioning across the data and AI platform, helping turn around an underperforming unit and grow revenue 20% QoQ. Generated $32M in validated lead revenue and increased customer advocacy participation 300% YoY.",
     skills: ["Portfolio Marketing", "Lead Revenue", "Analyst Relations"]
   },
   {
-    role: "Product Marketing Manager",
+    role: "Chief Marketing Officer (Part Time)",
+    company: "DataQG (Advisory)",
+    period: "Oct 2021 - Oct 2025",
+    description: "Laid the GTM foundation for a data integration and governance platform: messaging, content strategy, SEO, and partner marketing. Grew virtual practitioner community 10x in 6 months.",
+    skills: ["Community Growth", "GTM Foundation", "Partner Marketing"]
+  },
+  {
+    role: "Product Marketing Manager, Analytics Platform",
     company: "MKS Instruments",
-    period: "2013 - April 2018",
-    description: "Launched company's first modular analytics platform. Drove $300K bookings in year one and supported BU growth from $42M to $51M.",
+    period: "2013 - Apr 2018",
+    description: "Contributed to BU revenue growth from $42M to $51M by creating the product roadmap and go-to-market plan, informed by customer interviews, field trials, and competitive analysis.",
     skills: ["Product Launch", "Analytics Platform", "Customer Discovery"]
   }
 ];

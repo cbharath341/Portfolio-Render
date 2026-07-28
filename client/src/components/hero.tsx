@@ -29,7 +29,7 @@ export default function Hero() {
           
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
             <Button size="lg" asChild className="h-14 px-8 text-lg font-medium rounded-full bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 cursor-pointer">
-              <a href="https://docs.google.com/document/d/1_OmB02-LnWHWtPSOxJAn-4XrNqT1rmYikP56L5r2s2w/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+              <a href="https://docs.google.com/document/d/1Y5t9UeLMu5WYoRtb5F2-29S3QgNRyMTsYcLgSI_wP-Y/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
                 Download Resume
                 <Download className="ml-2 h-5 w-5" />
               </a>
